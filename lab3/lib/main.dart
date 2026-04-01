@@ -26,7 +26,14 @@ class _FormState extends State<Form> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body : Center(
+        child : Form(
+          key : _formKey,
+          
+        )
+      ),
+    );
   }
 }
 
