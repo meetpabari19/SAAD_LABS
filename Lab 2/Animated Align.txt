@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+
+
+void main() {
+ runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+ const MyApp({super.key});
+
+
+ @override
+ Widget build(BuildContext context) {
+   return const MaterialApp(
+     home: w03(),
+   );
+ }
+}
+
+
+class w03 extends StatefulWidget {
+ const w03({super.key});
+
+
+ @override
+ State<w03> createState() => _w03State();
+}
+
+
+class _w03State extends State<w03> {
+ bool selected =false;
+ @override
+ Widget build(BuildContext context) {
+   return GestureDetector(
+     onTap : (){
+       setState((){
+         selected = !selected;
+       }); },
+       child:Center(
+         child:Container(
+           width:double.infinity,
+           height:250,
+           color:Colors.red,
+           child:AnimatedAlign(
+               alignment: selected ? Alignment.topRight : Alignment.topLeft,
+               duration: const Duration(seconds: 1),
+               curve: Curves.linear,
+               child: const FlutterLogo(size:50),
+           )
+         )
+       ),
+   );
+ }
+}
